@@ -606,20 +606,16 @@ if (currentUser) {
 
 
 async function testSupabaseConnection() {
-    try {
-        const { data, error } = await supabaseClient
-            .from("students")
-            .select("*")
-            .limit(1);
+    const { data, error } = await supabaseClient
+        .from("repair_jobs")
+        .select("*");
 
-        if (error) {
-            console.error("Supabase Error:", error.message);
-            return;
-        }
-
-        console.log("Supabase connection successful!", data);
-
-    } catch (error) {
-        console.error("Connection failed:", error);
+    if (error) {
+        console.error("Supabase connection error:", error.message);
+    } else {
+        console.log("Supabase connected successfully!");
+        console.log(data);
     }
 }
+
+testSupabaseConnection();
